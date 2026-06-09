@@ -4,6 +4,11 @@ use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\Api\AuthController;
 use App\Http\Controllers\Api\CustomerController;
 use App\Http\Controllers\Api\AgentController;
+use App\Http\Controllers\Api\AssignmentController;
+
+// Taruh di sini (Paling Atas!)
+Route::post('/assignments/simulate', [AssignmentController::class, 'store']);
+
 
 /*
 |--------------------------------------------------------------------------
@@ -26,7 +31,6 @@ Route::prefix('auth')->group(function () {
 |--------------------------------------------------------------------------
 */
 Route::middleware('auth:sanctum')->group(function () {
-
     Route::post('/customers', [CustomerController::class, 'store']);
     Route::get('/customers', [CustomerController::class, 'index']);
     Route::get('/customers/{id}', [CustomerController::class, 'show']);
